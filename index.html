@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cs.Ai</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-surface': '#F9FAFB', // Light grey for surfaces
+            'dark-surface': '#111827',  // Darker grey for surfaces (gray-900)
+            'light-accent': '#3B82F6',  // Blue for light mode accent
+            'dark-accent': '#60A5FA',   // Lighter blue for dark mode accent
+          },
+          typography: (theme) => ({
+            DEFAULT: {
+              css: {
+                pre: { backgroundColor: theme('colors.gray.100'), color: theme('colors.gray.900'), padding: theme('spacing.4'), borderRadius: theme('borderRadius.lg') },
+                'pre code': { backgroundColor: 'transparent', color: 'inherit', padding: 0, },
+                code: { backgroundColor: theme('colors.gray.100'), color: theme('colors.pink.600'), padding: '0.2em 0.4em', borderRadius: theme('borderRadius.md'), fontWeight: '400', },
+                'code::before': { content: '""' },
+                'code::after': { content: '""' },
+              },
+            },
+            invert: {
+              css: {
+                pre: { backgroundColor: theme('colors.gray.800'), color: theme('colors.gray.100') },
+                code: { backgroundColor: theme('colors.gray.800'), color: theme('colors.pink.400') },
+              },
+            },
+          }),
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(15px) scale(0.98)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      textarea {
+        @apply text-gray-800 dark:text-gray-200;
+      }
+    }
+    @layer utilities {
+      /* Custom scrollbar styling */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: rgba(107, 114, 128, 0.5); /* gray-500 with 50% opacity */
+        border-radius: 4px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+       ::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(107, 114, 128, 0.7); /* gray-500 with 70% opacity */
+      }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://aistudiocdn.com/react@^19.2.0",
+      "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+      "react/": "https://aistudiocdn.com/react@^19.2.0/",
+      "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+      "remark-gfm": "https://aistudiocdn.com/remark-gfm@^4.0.1",
+      "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0"
+    }
+  }
+  </script>
+</head>
+<body class="antialiased text-gray-800 dark:text-gray-200">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
